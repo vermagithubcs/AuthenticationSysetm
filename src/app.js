@@ -1,0 +1,13 @@
+const express = require("express");
+require("dotenv").config();
+const morgan = require("morgan");
+const app = express();
+const connectDb = require("./config/db");
+const cookie = require('cookie-parser');
+connectDb();
+app.use(express.json());
+app.use(cookie());
+app.use(morgan("dev"));
+const userRoutes = require("./routes/user.route");
+app.use("/api/auth", userRoutes);
+module.exports = app;
